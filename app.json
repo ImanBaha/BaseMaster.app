@@ -1,36 +1,64 @@
 {
   "expo": {
-    "name": "BaseMaster-app",
+    "name": "BaseMaster",
     "slug": "BaseMaster-app",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "orientation": "portrait",
-    "icon": "./assets/LogoBaseMaster.png",
-    "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/LogoBaseMaster.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "icon": "./assets/images/icon.png",
+    "scheme": "basemaster",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.imanbaha.basemaster"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#FFE5E5"
       },
-      "package": "com.iman_baha.BaseMaster"
+      "package": "com.iman_baha.BaseMaster",
+      "versionCode": 2
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "bundler": "metro",
+      "favicon": "./assets/images/favicon.png"
     },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/LogoBaseMaster.png",
+          "imageWidth": 260,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFE5E5",
+          "dark": {
+            "image": "./assets/LogoBaseMaster.png",
+            "backgroundColor": "#1A1418"
+          }
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ]
+    ],
     "extra": {
       "eas": {
         "projectId": "e9d06ccf-be4a-4dc4-b162-b1a2d12743cf"
       }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/e9d06ccf-be4a-4dc4-b162-b1a2d12743cf",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
   }
 }
