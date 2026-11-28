@@ -7,6 +7,57 @@ practise with quizzes.
 Expo SDK 58 / React Native 0.88, the same stack and conventions as KitaDua and
 LARI2Gether V2. Everything is stored on the phone (AsyncStorage); there is no server.
 
+## Features
+
+### Converter
+- Live results in binary, octal, decimal and hexadecimal as you type, plus one extra
+  base of your choice (any base from 2 to 36).
+- Input in any base from 2 to 36, including very long numbers (exact, using BigInt) and
+  negative numbers. `0b`, `0o` and `0x` prefixes, spaces and underscores are accepted.
+- Clear hints when a digit doesn't belong to the base (e.g. "9 is not a digit in base 8").
+- Copy any result, paste input from the clipboard, share all results, or save the
+  conversion to History.
+- **Show working** under any result explains the conversion step by step, using the
+  same methods as the textbook:
+  - place values to decimal (Jadual 1.1, 1.2, 1.7)
+  - repeated division with remainders read upwards (Contoh 1.1, 1.9)
+  - grouping bits in 3s or 4s between binary and octal/hex (Contoh 1.3, 1.11)
+
+### Lessons
+- The 9 KSSM Form 4 "Asas Nombor" pages, swiped left and right, with page dots,
+  a title and a one-line summary for each page.
+- Tap a page to view it full screen, turned sideways so it fills the phone.
+- Pages-read progress; each page gives XP the first time you open it.
+- Cheat sheet: 0-16, 0-63 or 0-255 in every base, searchable by any value.
+
+### Quiz and daily challenge
+- 10 multiple-choice questions per round at three levels:
+  - Easy: binary and decimal, up to 31
+  - Medium: all four bases, up to 255
+  - Hard: mixed pairs, up to 4095
+- Wrong options look plausible (nearby values, flipped bits, digits read in the wrong base).
+- Optional timed mode (20 seconds per question), a combo counter, the working shown
+  after every answer, and a review of your mistakes at the end.
+- A daily challenge on the Home screen: the same question for everyone all day,
+  worth bonus XP once per day.
+
+### Progress
+- XP from saved conversions, new lesson pages, correct answers, perfect rounds and
+  daily challenges.
+- Six ranks named after units of data: Bit, Nibble, Byte, Word, Kilobyte, Megabyte.
+- 12 badges (e.g. Bookworm, Perfect Score, Hex Hero, Week Warrior) with progress bars
+  and a pop-up when one is unlocked.
+- Daily practice streak and a 4-week activity grid on the Achievements screen.
+- History of saved conversions: star favourites (kept when clearing), tap one to
+  reopen it in the converter.
+
+### Profile and settings
+- Change your name, see your rank and stats.
+- Theme: follow the phone, light or dark.
+- Language: English or Bahasa Melayu (switchable on the Welcome screen too).
+- Background music (the BaseMaster theme song): off by default, pauses in the background.
+- Check for updates, reset progress, or start over.
+
 ## What's new in 2.0
 
 | Area | Before (1.0) | Now (2.0) |
@@ -57,6 +108,10 @@ npm test             # unit tests + translation coverage
 npm run build:apk    # Android APK (EAS preview profile)
 npm run update -- --message "What changed"   # over-the-air JS update
 ```
+
+Expo Go is the quickest way to try changes on a phone: everything in the app works in it.
+The phone and PC must be on the same Wi-Fi. The Expo Free plan has a monthly limit on
+Android builds; if `build:apk` reports it, test in Expo Go until the limit resets.
 
 A new APK is needed when the native side changes (new native package, plugin,
 permission, icon/splash or SDK upgrade). Raise `version` in `app.json` when you do:
