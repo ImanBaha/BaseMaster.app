@@ -40,7 +40,10 @@ export default function WelcomeScreen() {
           </View>
 
           <Animated.View style={{ opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }] }}>
-            <Image source={require('../assets/LogoBaseMaster.png')} style={styles.logo} resizeMode="contain" />
+            <View style={styles.logoShadow}>
+              <Image source={require('../assets/images/logo.png')} style={styles.logo} />
+            </View>
+            <Text style={styles.appName}>BaseMaster</Text>
             <Text style={styles.title}>{t('Master number bases')}</Text>
             <Text style={styles.subtitle}>{t('Binary, octal, decimal and hexadecimal made easy.')}</Text>
 
@@ -88,17 +91,35 @@ const makeStyles = (colors) => StyleSheet.create({
     gap: 8,
     marginBottom: 12,
   },
-  logo: {
-    width: '100%',
-    height: 110,
+  // The app icon, so the first screen matches the home screen icon and splash
+  logoShadow: {
     alignSelf: 'center',
+    borderRadius: 26,
+    shadowColor: colors.primary,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.35,
+    shadowRadius: 16,
+    elevation: 10,
+  },
+  logo: {
+    width: 116,
+    height: 116,
+    borderRadius: 26,
+  },
+  appName: {
+    fontSize: 30,
+    fontWeight: '900',
+    color: colors.primary,
+    textAlign: 'center',
+    marginTop: 14,
+    letterSpacing: 0.5,
   },
   title: {
-    fontSize: 26,
+    fontSize: 22,
     fontWeight: 'bold',
     color: colors.textStrong,
     textAlign: 'center',
-    marginTop: 8,
+    marginTop: 4,
   },
   subtitle: {
     fontSize: 15,
