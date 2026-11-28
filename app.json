@@ -14,7 +14,8 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#FFE5E5"
+        "backgroundImage": "./assets/images/adaptive-background.png",
+        "backgroundColor": "#FF6B6B"
       },
       "package": "com.iman_baha.BaseMaster",
       "versionCode": 2
