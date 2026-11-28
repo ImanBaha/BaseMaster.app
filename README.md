@@ -1,5 +1,7 @@
 # BaseMaster 2.0
 
+<img src="assets/images/icon.png" alt="BaseMaster app icon" width="120" align="right" />
+
 Learn number bases (binary, octal, decimal, hexadecimal) the way the KSSM Form 4
 "Asas Nombor" chapter teaches them: convert, see the working, read the lessons and
 practise with quizzes.
@@ -73,6 +75,30 @@ LARI2Gether V2. Everything is stored on the phone (AsyncStorage); there is no se
 | Settings | - | Light/dark/system theme, English/Bahasa Melayu, background music switch, update check, reset |
 | Music | Always played on the main screen | Off by default, switch in Profile, pauses in the background |
 | Releases | Bare `android/` folder from SDK 49 | Config plugins in `app.json`, EAS Build + EAS Update (OTA) |
+| Icon | Expo placeholder icon | B₁₆ chip on a coral gradient, with an Android adaptive icon |
+| Splash | Wide logo on pink | B₁₆ chip and name on coral (light) or near-black (dark) |
+| Welcome logo | Wide BaseMaster word mark | The app icon with the BaseMaster name |
+
+## Icon and splash screen
+
+The app icon is a white chip showing **B₁₆** ("B" for BaseMaster, 16 for hexadecimal)
+on the app's coral-to-pink gradient, with faint binary digits in the background. The
+same mark is used on the splash screen and the Welcome screen.
+
+![Splash screen in light and dark mode](docs/splash-preview.png)
+
+| File | Used for |
+| --- | --- |
+| `assets/images/icon.png` | App icon (1024 × 1024) |
+| `assets/images/adaptive-icon.png` | Android adaptive icon foreground (chip on transparent, inside the safe zone) |
+| `assets/images/adaptive-background.png` | Android adaptive icon background (gradient with binary pattern) |
+| `assets/images/splash-icon.png` | Splash image; background `#FF6B6B` in light mode, `#1A1418` in dark mode |
+| `assets/images/logo.png` | Rounded logo on the Welcome screen |
+| `assets/images/favicon.png` | Browser tab icon for the web version |
+
+The icon and splash screen are part of the native app, so changes to them need a new
+APK (`npm run build:apk`); they don't arrive through `npm run update`, and Expo Go
+always shows its own icon and loading screen.
 
 ## Project layout
 
